@@ -10,6 +10,8 @@ export default defineConfig({
     },
   },
   server: {
+    // Хост из .env: DEV_HOST (например 192.168.1.7 или 0.0.0.0). Не задан — слушаем на всех интерфейсах (true).
+    host: process.env.DEV_HOST || true,
     port: 5173,
     proxy: {
       '/api': {

@@ -46,11 +46,21 @@ process.on('unhandledRejection', (reason, promise) => {
   })
 })
 
+const LOG_REQUESTS = /^(1|true|yes)$/i.test(String(process.env.LOG_REQUESTS || '').trim())
+
 const app = express()
 const corsOrigin = process.env.CORS_ORIGIN
 app.use(cors(corsOrigin ? { origin: corsOrigin.split(',').map((o) => o.trim()) } : {}))
 app.use(express.json({ limit: '1mb' }))
 app.use('/uploads', express.static(UPLOADS_DIR))
+
+if (LOG_REQUESTS) {
+  app.use((req, _res, next) => {
+    const ip = req.headers['x-forwarded-for']?.split(',')[0]?.trim() || req.socket?.remoteAddress || '-'
+    logger.info('request', { method: req.method, path: req.path, ip })
+    next()
+  })
+}
 
 const stripe = process.env.STRIPE_SECRET_KEY
   ? new Stripe(process.env.STRIPE_SECRET_KEY)
@@ -421,7 +431,8 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: err.message || 'Internal server error' })
 })
 
-const PORT = 3001
-app.listen(PORT, () => {
-  logger.info(`API running on http://localhost:${PORT}`)
+const PORT = Number(process.env.PORT) || 3001
+const HOST = process.env.HOST || '127.0.0.1' // только localhost; доступа по сети к API нет — запросы идут через прокси Vite
+app.listen(PORT, HOST, () => {
+  logger.info(`API running on http://${HOST}:${PORT}`)
 })
