@@ -1,0 +1,9 @@
+# MaxProfit Store — правила для поисковых роботов
+User-agent: *
+Allow: /
+
+# Исключить админку и API из индекса (по желанию раскомментировать)
+# Disallow: /admin
+# Disallow: /api
+
+Sitemap: https://YOUR-DOMAIN.com/sitemap.xml

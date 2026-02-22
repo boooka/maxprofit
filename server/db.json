@@ -1,0 +1,327 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "name": "Premium Wireless Headphones",
+      "description": "High-quality sound with active noise cancellation. 30-hour battery life.",
+      "price": 129.99,
+      "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400"
+    },
+    {
+      "id": "2",
+      "name": "Smart Watch Pro",
+      "description": "Track your fitness, receive notifications, and stay connected.",
+      "price": 249.99,
+      "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400"
+    },
+    {
+      "id": "3",
+      "name": "Portable Power Bank",
+      "description": "20000mAh capacity. Fast charging for all your devices.",
+      "price": 49.99,
+      "image": "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400"
+    }
+  ],
+  "orders": [
+    {
+      "id": "a234477c-0a23-46a5-a0ab-6e8c6b1370d2",
+      "createdAt": "2026-02-18T15:35:27.973Z",
+      "name": "нннн",
+      "email": "boo@bo0.me",
+      "phone": "+370 628 41 640",
+      "address": "Zalgirio Sodu ",
+      "paymentMethod": "card",
+      "items": [
+        {
+          "id": "1",
+          "name": "Premium Wireless Headphones",
+          "description": "High-quality sound with active noise cancellation. 30-hour battery life.",
+          "price": 129.99,
+          "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400",
+          "quantity": 1
+        }
+      ],
+      "total": 129.99
+    },
+    {
+      "id": "ec6b0100-8aac-4125-bfac-17194c080b28",
+      "name": "22",
+      "email": "b@bo0.me",
+      "phone": "+3",
+      "address": "11, Dūkštų g., Šeškinė, Šeškinės seniūnija, Vilnius, Vilnius city municipality, Vilnius County, 07177, Lithuania",
+      "deliveryMethod": "omniva",
+      "paymentMethod": "card",
+      "items": [
+        {
+          "id": "3",
+          "name": "Portable Power Bank",
+          "price": 49.99,
+          "quantity": 1,
+          "image": "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400"
+        }
+      ],
+      "total": 49.99,
+      "status": "pending",
+      "createdAt": "2026-02-18T16:32:49.184Z"
+    },
+    {
+      "id": "44b90aae-bd22-42bc-bdc4-d3dfbcbf2647",
+      "name": "Sergii Duka",
+      "email": "b@bo0.me",
+      "phone": "+370 62841640",
+      "address": "11, Dūkštų g., Šeškinė, Šeškinės seniūnija, Vilnius, Vilnius city municipality, Vilnius County, 07177, Lithuania",
+      "deliveryMethod": "omniva",
+      "paymentMethod": "card",
+      "items": [
+        {
+          "id": "3",
+          "name": "Portable Power Bank",
+          "price": 49.99,
+          "quantity": 1,
+          "image": "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400"
+        }
+      ],
+      "total": 49.99,
+      "status": "pending",
+      "createdAt": "2026-02-18T16:34:16.685Z"
+    },
+    {
+      "id": "8e4e33ff-9f8e-4f7f-bc02-6757ec8eea2f",
+      "name": "Sergii Duka",
+      "email": "b@bo0.me",
+      "phone": "+370 62841640",
+      "address": "11, Dūkštų g., Šeškinė, Šeškinės seniūnija, Vilnius, Vilnius city municipality, Vilnius County, 07177, Lithuania",
+      "deliveryMethod": "dpd",
+      "paymentMethod": "card",
+      "items": [
+        {
+          "id": "3",
+          "name": "Portable Power Bank",
+          "price": 49.99,
+          "quantity": 1,
+          "image": "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400"
+        }
+      ],
+      "total": 49.99,
+      "status": "pending",
+      "createdAt": "2026-02-18T16:36:14.189Z"
+    },
+    {
+      "id": "6cd3184f-be7b-4596-b62b-7f9760e05ef4",
+      "name": "Ivan",
+      "email": "b@b.com",
+      "phone": "+3",
+      "address": "10, Pramonės g., Pabaliai, Šiauliai, Šiaulių miesto savivaldybė, Šiauliai County, 78502, Lithuania",
+      "deliveryMethod": "omniva",
+      "paymentMethod": "card",
+      "items": [
+        {
+          "id": "3",
+          "name": "Portable Power Bank",
+          "price": 49.99,
+          "quantity": 1,
+          "image": "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400"
+        }
+      ],
+      "total": 49.99,
+      "status": "pending",
+      "createdAt": "2026-02-19T12:41:40.711Z"
+    },
+    {
+      "id": "5567b93e-3d0f-41cf-a442-5b964b679eeb",
+      "status": "paid",
+      "deliveryMethod": "omniva",
+      "createdAt": "2026-02-19T12:41:49.893Z",
+      "name": "Ivan",
+      "email": "b@b.com",
+      "phone": "+3",
+      "address": "10, Pramonės g., Pabaliai, Šiauliai, Šiaulių miesto savivaldybė, Šiauliai County, 78502, Lithuania",
+      "paymentMethod": "usdt",
+      "items": [
+        {
+          "id": "3",
+          "name": "Portable Power Bank",
+          "description": "20000mAh capacity. Fast charging for all your devices.",
+          "price": 49.99,
+          "image": "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400",
+          "quantity": 1
+        }
+      ],
+      "total": 49.99
+    },
+    {
+      "id": "a1e1a472-144c-41ec-8773-0b74f302be58",
+      "name": "Serghii",
+      "email": "boo@bo0.me",
+      "phone": "+37062841640",
+      "address": "2, Žalgirio Sodų 5-oji g., Sodų bendrija Žalgirio, Margiai, Šiauliai, Šiaulių miesto savivaldybė, Šiauliai County, 76398, Lithuania",
+      "deliveryMethod": "omniva",
+      "paymentMethod": "card",
+      "items": [
+        {
+          "id": "3",
+          "name": "Portable Power Bank",
+          "price": 49.99,
+          "quantity": 1,
+          "image": "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400"
+        }
+      ],
+      "total": 49.99,
+      "status": "pending",
+      "createdAt": "2026-02-21T10:33:03.053Z"
+    },
+    {
+      "id": "9ff92b98-8cd0-4f36-a33e-8e43f5413e33",
+      "name": "Serg",
+      "email": "boo@bo0.me",
+      "phone": "+370",
+      "address": "15, Žalgirio Sodų 5-oji g., Sodų bendrija Žalgirio, Margiai, Šiauliai, Šiaulių miesto savivaldybė, Šiauliai County, 76398, Lithuania",
+      "deliveryMethod": "omniva",
+      "paymentMethod": "card",
+      "items": [
+        {
+          "id": "3",
+          "name": "Portable Power Bank",
+          "price": 49.99,
+          "quantity": 1,
+          "image": "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400"
+        }
+      ],
+      "total": 49.99,
+      "status": "pending",
+      "createdAt": "2026-02-21T11:55:36.480Z"
+    },
+    {
+      "id": "c59a84dc-ec17-4d45-8808-96a6317d6c28",
+      "name": "Serj",
+      "email": "boo@bo0.me",
+      "phone": "+370",
+      "address": "15, Žalgirio Sodų 5-oji g., Sodų bendrija Žalgirio, Margiai, Šiauliai, Šiaulių miesto savivaldybė, Šiauliai County, 76398, Lithuania",
+      "deliveryMethod": "omniva",
+      "paymentMethod": "card",
+      "items": [
+        {
+          "id": "3",
+          "name": "Portable Power Bank",
+          "price": 49.99,
+          "quantity": 1,
+          "image": "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400"
+        }
+      ],
+      "total": 49.99,
+      "status": "pending",
+      "createdAt": "2026-02-21T11:56:35.874Z"
+    },
+    {
+      "id": "8cccf239-1ea4-4eb7-855d-8a02a3dd0769",
+      "name": "Serj",
+      "email": "boo@bo0.me",
+      "phone": "+370",
+      "address": "15, Žalgirio Sodų 5-oji g., Sodų bendrija Žalgirio, Margiai, Šiauliai, Šiaulių miesto savivaldybė, Šiauliai County, 76398, Lithuania",
+      "deliveryMethod": "omniva",
+      "paymentMethod": "card",
+      "items": [
+        {
+          "id": "3",
+          "name": "Portable Power Bank",
+          "price": 49.99,
+          "quantity": 1,
+          "image": "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400"
+        }
+      ],
+      "total": 49.99,
+      "status": "pending",
+      "createdAt": "2026-02-21T11:58:46.521Z"
+    },
+    {
+      "id": "da73a754-6bcb-42d4-9eba-8959878439c0",
+      "name": "Serj",
+      "email": "boo@bo0.me",
+      "phone": "+370",
+      "address": "15, Žalgirio Sodų 5-oji g., Sodų bendrija Žalgirio, Margiai, Šiauliai, Šiaulių miesto savivaldybė, Šiauliai County, 76398, Lithuania",
+      "deliveryMethod": "omniva",
+      "paymentMethod": "card",
+      "items": [
+        {
+          "id": "3",
+          "name": "Portable Power Bank",
+          "price": 49.99,
+          "quantity": 1,
+          "image": "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400"
+        }
+      ],
+      "total": 49.99,
+      "status": "pending",
+      "createdAt": "2026-02-21T11:58:52.362Z"
+    },
+    {
+      "id": "75629ef7-4088-466a-950f-78319f95e4b6",
+      "name": "Serj",
+      "email": "boo@bo0.me",
+      "phone": "+370",
+      "address": "15, Žalgirio Sodų 5-oji g., Sodų bendrija Žalgirio, Margiai, Šiauliai, Šiaulių miesto savivaldybė, Šiauliai County, 76398, Lithuania",
+      "deliveryMethod": "omniva",
+      "paymentMethod": "card",
+      "items": [
+        {
+          "id": "3",
+          "name": "Portable Power Bank",
+          "price": 49.99,
+          "quantity": 1,
+          "image": "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400"
+        }
+      ],
+      "total": 49.99,
+      "status": "paid",
+      "createdAt": "2026-02-21T12:11:41.890Z"
+    },
+    {
+      "id": "33e64fab-46c6-4b15-b26e-a55484e3f775",
+      "name": "Sej",
+      "email": "b@bo0.me",
+      "phone": "+370",
+      "address": "15, Žalgirio Sodų 5-oji g., Sodų bendrija Žalgirio, Margiai, Šiauliai, Šiaulių miesto savivaldybė, Šiauliai County, 76398, Lithuania",
+      "deliveryMethod": "dpd",
+      "paymentMethod": "card",
+      "items": [
+        {
+          "id": "3",
+          "name": "Portable Power Bank",
+          "price": 49.99,
+          "quantity": 1,
+          "image": "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400"
+        }
+      ],
+      "total": 49.99,
+      "status": "paid",
+      "createdAt": "2026-02-21T12:20:05.000Z"
+    },
+    {
+      "id": "302f2d77-fdaa-47f8-bb0e-150f572178d1",
+      "name": "Буу",
+      "email": "t@bo0.me",
+      "phone": "+37062841640",
+      "address": "Šiaulių RIMI Piktmiškio paštomatas, Piktmiškio g. 75, Šiaulių m.",
+      "deliveryMethod": "omniva",
+      "deliveryDetails": {
+        "id": "99958",
+        "name": "Šiaulių RIMI Piktmiškio paštomatas",
+        "address": "Piktmiškio g. 75",
+        "city": "Šiaulių m."
+      },
+      "paymentMethod": "card",
+      "items": [
+        {
+          "id": "1",
+          "name": "Premium Wireless Headphones",
+          "price": 129.99,
+          "quantity": 1,
+          "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400"
+        }
+      ],
+      "total": 129.99,
+      "status": "pending",
+      "createdAt": "2026-02-21T14:05:26.084Z"
+    }
+  ]
+}
