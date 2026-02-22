@@ -55,6 +55,44 @@ function saveCheckoutDraft(data: {
   }
 }
 
+/** Поле ввода с кнопкой очистки; при очистке вызывается тот же onChange с пустой строкой и опционально onClear. */
+function ClearableInput({
+  value,
+  onChange,
+  onClear,
+  className = '',
+  ...props
+}: {
+  value: string
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void
+  onClear?: () => void
+} & React.InputHTMLAttributes<HTMLInputElement>) {
+  const handleClear = () => {
+    onChange({ target: { value: '' } } as React.ChangeEvent<HTMLInputElement>)
+    onClear?.()
+  }
+  return (
+    <div className="relative">
+      <input
+        value={value}
+        onChange={onChange}
+        className={`${className} ${value ? 'pr-10' : ''}`}
+        {...props}
+      />
+      {value ? (
+        <button
+          type="button"
+          onClick={handleClear}
+          className="absolute right-3 top-1/2 min-h-[44px] min-w-[44px] -translate-y-1/2 flex items-center justify-center rounded-full text-dark-400 hover:text-white hover:bg-dark-600"
+          aria-label="Clear"
+        >
+          ×
+        </button>
+      ) : null}
+    </div>
+  )
+}
+
 export function Checkout() {
   const { t } = useTranslation()
   const navigate = useNavigate()
@@ -183,6 +221,8 @@ export function Checkout() {
     setSelectedCity(city)
     setCitySearch(city)
     setShowCityList(false)
+    setSelectedPickup(null)
+    setPickupSearch('')
   }
 
   const handleSelectPickup = (point: PickupPoint) => {
@@ -402,12 +442,12 @@ export function Checkout() {
   ]
 
   return (
-    <main className="min-h-screen pt-24 pb-16">
+    <main className="min-h-screen pt-20 pb-16 sm:pt-24">
       <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-8 text-4xl font-bold text-white"
+          className="mb-6 text-2xl font-bold text-white sm:mb-8 sm:text-4xl"
         >
           {t('checkout.title')}
         </motion.h1>
@@ -421,11 +461,11 @@ export function Checkout() {
             <label className="block text-sm font-medium text-dark-400">
               {t('checkout.name')}
             </label>
-            <input
+            <ClearableInput
               required
               value={form.name}
               onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-              className="mt-2 w-full rounded-xl border border-dark-600 bg-dark-800 px-4 py-3 text-white placeholder-dark-500 focus:border-brand-500 focus:outline-none"
+              className="mt-2 w-full min-h-[48px] rounded-xl border border-dark-600 bg-dark-800 px-4 py-3 text-base text-white placeholder-dark-500 focus:border-brand-500 focus:outline-none"
               placeholder="Иван Иванов"
             />
           </motion.div>
@@ -438,12 +478,12 @@ export function Checkout() {
             <label className="block text-sm font-medium text-dark-400">
               {t('checkout.email')}
             </label>
-            <input
+            <ClearableInput
               required
               type="email"
               value={form.email}
               onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-              className="mt-2 w-full rounded-xl border border-dark-600 bg-dark-800 px-4 py-3 text-white placeholder-dark-500 focus:border-brand-500 focus:outline-none"
+              className="mt-2 w-full min-h-[48px] rounded-xl border border-dark-600 bg-dark-800 px-4 py-3 text-base text-white placeholder-dark-500 focus:border-brand-500 focus:outline-none"
               placeholder="email@example.com"
             />
           </motion.div>
@@ -456,7 +496,7 @@ export function Checkout() {
             <label className="block text-sm font-medium text-dark-400">
               {t('checkout.phone')}
             </label>
-            <input
+            <ClearableInput
               required
               type="tel"
               value={form.phone}
@@ -464,8 +504,9 @@ export function Checkout() {
                 setForm((f) => ({ ...f, phone: e.target.value }))
                 setPhoneError(null)
               }}
+              onClear={() => setPhoneError(null)}
               onBlur={handlePhoneBlur}
-              className={`mt-2 w-full rounded-xl border bg-dark-800 px-4 py-3 text-white placeholder-dark-500 focus:outline-none ${
+              className={`mt-2 w-full min-h-[48px] rounded-xl border bg-dark-800 px-4 py-3 text-base text-white placeholder-dark-500 focus:outline-none ${
                 phoneError
                   ? 'border-red-500'
                   : 'border-dark-600 focus:border-brand-500'
@@ -487,7 +528,7 @@ export function Checkout() {
             </label>
             <div className="mt-2 grid gap-2 sm:grid-cols-2">
               <label
-                className={`flex cursor-pointer items-center gap-3 rounded-xl border p-4 transition-colors ${
+                className={`flex min-h-[52px] cursor-pointer items-center gap-3 rounded-xl border p-4 transition-colors ${
                   deliveryType === 'door'
                     ? 'border-brand-500 bg-brand-500/10'
                     : 'border-dark-600 bg-dark-800 hover:border-dark-500'
@@ -503,7 +544,7 @@ export function Checkout() {
                 <span className="text-white">{t('checkout.deliveryDoor')}</span>
               </label>
               <label
-                className={`flex cursor-pointer items-center gap-3 rounded-xl border p-4 transition-colors ${
+                className={`flex min-h-[52px] cursor-pointer items-center gap-3 rounded-xl border p-4 transition-colors ${
                   deliveryType === 'parcel_locker'
                     ? 'border-brand-500 bg-brand-500/10'
                     : 'border-dark-600 bg-dark-800 hover:border-dark-500'
@@ -532,25 +573,41 @@ export function Checkout() {
               <label className="block text-sm font-medium text-dark-400">
                 {t('checkout.address')}
               </label>
-              <textarea
-                required={deliveryType === 'door'}
-                value={form.address}
-                onChange={(e) => {
-                  setForm((f) => ({ ...f, address: e.target.value }))
-                  setAddressValidated(null)
-                  setShowSuggestions(false)
-                }}
-                onBlur={handleAddressBlur}
-                rows={3}
-                className={`mt-2 w-full rounded-xl border bg-dark-800 px-4 py-3 text-white placeholder-dark-500 focus:outline-none ${
-                  addressValidated === true
-                    ? 'border-brand-500'
-                    : addressValidated === false
-                      ? 'border-red-500'
-                      : 'border-dark-600 focus:border-brand-500'
-                }`}
-                placeholder={t('checkout.addressPlaceholder')}
-              />
+              <div className="relative">
+                <textarea
+                  required={deliveryType === 'door'}
+                  value={form.address}
+                  onChange={(e) => {
+                    setForm((f) => ({ ...f, address: e.target.value }))
+                    setAddressValidated(null)
+                    setShowSuggestions(false)
+                  }}
+                  onBlur={handleAddressBlur}
+                  rows={3}
+                  className={`mt-2 w-full min-h-[80px] rounded-xl border bg-dark-800 px-4 py-3 text-base text-white placeholder-dark-500 focus:outline-none ${form.address ? 'pr-10' : ''} ${
+                    addressValidated === true
+                      ? 'border-brand-500'
+                      : addressValidated === false
+                        ? 'border-red-500'
+                        : 'border-dark-600 focus:border-brand-500'
+                  }`}
+                  placeholder={t('checkout.addressPlaceholder')}
+                />
+                {form.address ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setForm((f) => ({ ...f, address: '' }))
+                      setAddressValidated(null)
+                      setShowSuggestions(false)
+                    }}
+                    className="absolute right-3 top-5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full text-dark-400 hover:text-white hover:bg-dark-600"
+                    aria-label="Clear"
+                  >
+                    ×
+                  </button>
+                ) : null}
+              </div>
               {addressValidating && (
                 <p className="mt-2 text-sm text-dark-500">
                   {t('checkout.validateAddress')}...
@@ -603,7 +660,7 @@ export function Checkout() {
                   {deliveryMethods.map((dm) => (
                     <label
                       key={dm.value}
-                      className={`flex cursor-pointer items-center gap-3 rounded-xl border p-4 transition-colors ${
+                      className={`flex min-h-[52px] cursor-pointer items-center gap-3 rounded-xl border p-4 transition-colors ${
                         form.deliveryMethod === dm.value
                           ? 'border-brand-500 bg-brand-500/10'
                           : 'border-dark-600 bg-dark-800 hover:border-dark-500'
@@ -635,7 +692,7 @@ export function Checkout() {
                 <label className="block text-sm font-medium text-dark-400">
                   {t('checkout.city')}
                 </label>
-                <input
+                <ClearableInput
                   type="text"
                   value={citySearch}
                   onChange={(e) => {
@@ -644,7 +701,7 @@ export function Checkout() {
                     setShowCityList(true)
                   }}
                   onFocus={() => setShowCityList(true)}
-                  className={`mt-2 w-full rounded-xl border bg-dark-800 px-4 py-3 text-white placeholder-dark-500 focus:outline-none ${
+                  className={`mt-2 w-full min-h-[48px] rounded-xl border bg-dark-800 px-4 py-3 text-base text-white placeholder-dark-500 focus:outline-none ${
                     selectedCity
                       ? 'border-brand-500'
                       : 'border-dark-600 focus:border-brand-500'
@@ -690,7 +747,7 @@ export function Checkout() {
                 <label className="block text-sm font-medium text-dark-400">
                   {t('checkout.pickupPoint')}
                 </label>
-                <input
+                <ClearableInput
                   type="text"
                   value={pickupSearch}
                   onChange={(e) => {
@@ -698,7 +755,7 @@ export function Checkout() {
                     setSelectedPickup(null)
                   }}
                   onFocus={() => pickupResults.length > 0 && setShowPickupResults(true)}
-                  className={`mt-2 w-full rounded-xl border bg-dark-800 px-4 py-3 text-white placeholder-dark-500 focus:outline-none ${
+                  className={`mt-2 w-full min-h-[48px] rounded-xl border bg-dark-800 px-4 py-3 text-base text-white placeholder-dark-500 focus:outline-none ${
                     selectedPickup
                       ? 'border-brand-500'
                       : 'border-dark-600 focus:border-brand-500'
@@ -766,7 +823,7 @@ export function Checkout() {
               {paymentMethods.map((pm) => (
                 <label
                   key={pm.value}
-                  className={`flex cursor-pointer items-center gap-3 rounded-xl border p-4 transition-colors ${
+                  className={`flex min-h-[52px] cursor-pointer items-center gap-3 rounded-xl border p-4 transition-colors ${
                     form.paymentMethod === pm.value
                       ? 'border-brand-500 bg-brand-500/10'
                       : 'border-dark-600 bg-dark-800 hover:border-dark-500'
@@ -808,7 +865,7 @@ export function Checkout() {
             transition={{ delay: 0.4 }}
             type="submit"
             disabled={loading}
-            className="w-full rounded-full bg-brand-500 py-4 font-semibold text-white transition-colors hover:bg-brand-400 disabled:opacity-50"
+            className="w-full min-h-[52px] rounded-full bg-brand-500 py-4 font-semibold text-white transition-colors hover:bg-brand-400 active:scale-[0.98] disabled:opacity-50"
           >
             {loading ? '...' : t('checkout.placeOrder')}
           </motion.button>

@@ -10,7 +10,7 @@ export function Landing() {
   return (
     <main className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative flex min-h-[90vh] flex-col items-center justify-center overflow-hidden px-4 pt-24">
+      <section className="relative flex min-h-[85vh] flex-col items-center justify-center overflow-hidden px-4 pt-20 pb-[env(safe-area-inset-bottom)] sm:min-h-[90vh] sm:pt-24">
         <div className="absolute inset-0 bg-gradient-to-br from-dark-900 via-dark-800 to-dark-900" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(34,197,94,0.15),transparent)]" />
         <div className="absolute left-1/2 top-1/3 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-500/10 blur-3xl" />
@@ -33,7 +33,7 @@ export function Landing() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.6 }}
-            className="font-display text-5xl font-bold tracking-tight text-white sm:text-7xl md:text-8xl"
+            className="font-display text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl"
           >
             Max<span className="text-brand-400">Profit</span>
           </motion.h1>
@@ -60,7 +60,7 @@ export function Landing() {
           >
             <Link
               to="/catalog"
-              className="mt-10 inline-flex items-center gap-2 rounded-full bg-brand-500 px-8 py-4 font-semibold text-white shadow-lg shadow-brand-500/25 transition-all hover:bg-brand-400 hover:shadow-brand-500/40"
+              className="mt-10 inline-flex min-h-[48px] min-w-[48px] items-center justify-center gap-2 rounded-full bg-brand-500 px-6 py-4 font-semibold text-white shadow-lg shadow-brand-500/25 transition-all hover:bg-brand-400 hover:shadow-brand-500/40 active:scale-[0.98] sm:px-8"
             >
               {t('hero.cta')}
               <svg
@@ -110,9 +110,9 @@ export function Landing() {
       </section>
 
       {/* Payment methods (same as checkout) */}
-      <section className="border-t border-dark-600/50 bg-dark-800/50 py-24">
+      <section className="border-t border-dark-600/50 bg-dark-800/50 py-12 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-12 sm:grid-cols-2">
+          <div className="grid gap-6 sm:gap-12 sm:grid-cols-2">
             <ScrollReveal delay={0}>
               <div className="rounded-2xl border border-dark-600/50 bg-dark-700/30 p-8 backdrop-blur-sm transition-colors hover:border-brand-500/30">
                 <span className="text-4xl">💳</span>

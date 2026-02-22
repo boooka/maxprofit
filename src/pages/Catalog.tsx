@@ -43,13 +43,13 @@ export function Catalog({ embedded = false }: CatalogProps) {
 
   const Wrapper = embedded ? 'section' : 'main'
   return (
-    <Wrapper className={embedded ? 'py-16' : 'min-h-screen pt-24 pb-16'}>
+    <Wrapper className={embedded ? 'py-10 sm:py-16' : 'min-h-screen pt-20 pb-16 sm:pt-24'}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <div className="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-4xl font-bold text-white"
+            className="text-2xl font-bold text-white sm:text-3xl md:text-4xl"
           >
             {t('catalog.title')}
           </motion.h1>
@@ -58,7 +58,7 @@ export function Catalog({ embedded = false }: CatalogProps) {
               <button
                 type="button"
                 onClick={() => setViewMode('grid')}
-                className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
+                className={`min-h-[44px] rounded-lg px-4 py-2.5 text-sm font-medium transition-colors ${
                   viewMode === 'grid'
                     ? 'bg-brand-500 text-white'
                     : 'text-dark-400 hover:text-white'
@@ -69,7 +69,7 @@ export function Catalog({ embedded = false }: CatalogProps) {
               <button
                 type="button"
                 onClick={() => setViewMode('table')}
-                className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
+                className={`min-h-[44px] rounded-lg px-4 py-2.5 text-sm font-medium transition-colors ${
                   viewMode === 'table'
                     ? 'bg-brand-500 text-white'
                     : 'text-dark-400 hover:text-white'
@@ -95,8 +95,8 @@ export function Catalog({ embedded = false }: CatalogProps) {
             animate={{ opacity: 1 }}
             className="overflow-hidden rounded-xl border border-dark-600/50 bg-dark-800/50"
           >
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[600px] border-collapse">
+            <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+              <table className="w-full min-w-[520px] border-collapse">
                 <thead>
                   <tr className="border-b border-dark-600">
                     <th className="w-20 px-4 py-3" aria-label="Image" />
@@ -203,7 +203,7 @@ export function Catalog({ embedded = false }: CatalogProps) {
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                         onClick={() => addToCart(product)}
-                        className="rounded-full bg-brand-500 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-400"
+                        className="min-h-[44px] min-w-[44px] rounded-full bg-brand-500 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-400 active:scale-95"
                       >
                         {t('catalog.addToCart')}
                       </motion.button>

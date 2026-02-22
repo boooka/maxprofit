@@ -4,7 +4,9 @@
     "catalog": "Каталог",
     "about": "О нас",
     "cart": "Корзина",
-    "admin": "Админ"
+    "admin": "Админ",
+    "openMenu": "Открыть меню",
+    "closeMenu": "Закрыть меню"
   },
   "about": {
     "title": "О нас",
@@ -60,7 +62,7 @@
     "addressValidateRequired": "Выберите адрес из предложенного списка",
     "phoneInvalid": "Неверный формат номера телефона",
     "pickupPoint": "Пункт выдачи",
-    "pickupSearchPlaceholder": "Поиск пункта выдачи по городу или названию...",
+    "pickupSearchPlaceholder": "Поиск по адресу, городу, названию или индексу...",
     "searching": "Поиск",
     "selectPickupPoint": "Выберите пункт выдачи",
     "deliveryType": "Доставка",

@@ -37,6 +37,7 @@ function mapShopToPoint(shop, index) {
     name: String(name),
     city: String(city).trim() || name,
     address: String(address).trim(),
+    zipCode: shop.zipCode ? String(shop.zipCode).trim() : null,
     country,
     lat: Number.isFinite(lat) ? lat : null,
     lng: Number.isFinite(lng) ? lng : null,

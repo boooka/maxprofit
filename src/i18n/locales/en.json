@@ -4,7 +4,9 @@
     "catalog": "Catalog",
     "about": "About us",
     "cart": "Cart",
-    "admin": "Admin"
+    "admin": "Admin",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "about": {
     "title": "About us",
@@ -60,7 +62,7 @@
     "addressValidateRequired": "Select an address from the suggestions list",
     "phoneInvalid": "Invalid phone number format",
     "pickupPoint": "Pickup point",
-    "pickupSearchPlaceholder": "Search pickup point by city or name...",
+    "pickupSearchPlaceholder": "Search by address, city, name or index...",
     "searching": "Searching",
     "selectPickupPoint": "Please select a pickup point",
     "deliveryType": "Delivery",

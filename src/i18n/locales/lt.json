@@ -4,7 +4,9 @@
     "catalog": "Katalogas",
     "about": "Apie mus",
     "cart": "Krepšelis",
-    "admin": "Administratorius"
+    "admin": "Administratorius",
+    "openMenu": "Atidaryti meniu",
+    "closeMenu": "Uždaryti meniu"
   },
   "about": {
     "title": "Apie mus",
@@ -60,7 +62,7 @@
     "addressValidateRequired": "Pasirinkite adresą iš siūlomų",
     "phoneInvalid": "Neteisingas telefono numerio formatas",
     "pickupPoint": "Atsiėmimo taškas",
-    "pickupSearchPlaceholder": "Ieškoti atsiėmimo taško pagal miestą ar pavadinimą...",
+    "pickupSearchPlaceholder": "Ieškoti pagal adresą, miestą, pavadinimą ar indeksą...",
     "searching": "Ieškoma",
     "selectPickupPoint": "Pasirinkite atsiėmimo tašką",
     "deliveryType": "Pristatymas",

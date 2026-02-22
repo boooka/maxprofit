@@ -74,6 +74,7 @@ async function fetchOmnivaLocations() {
           displayAddress: displayAddress || [loc.A5_NAME, loc.A7_NAME].filter(Boolean).join(' '),
           comment: comment || null,
           country: loc.A0_NAME,
+          zipCode: loc.ZIP ? String(loc.ZIP).trim() : null,
           lat: parseFloat(loc.Y_COORDINATE) || null,
           lng: parseFloat(loc.X_COORDINATE) || null,
           carrier: 'omniva',
@@ -114,7 +115,9 @@ export async function getPickupPoints(carrier, country, search, city) {
         (p.name && normalizeForSearch(p.name).includes(q)) ||
         (p.address && normalizeForSearch(p.address).includes(q)) ||
         (p.displayAddress && normalizeForSearch(p.displayAddress).includes(q)) ||
-        (p.city && normalizeForSearch(p.city).includes(q))
+        (p.city && normalizeForSearch(p.city).includes(q)) ||
+        (p.id && normalizeForSearch(String(p.id)).includes(q)) ||
+        (p.zipCode && normalizeForSearch(String(p.zipCode)).includes(q))
     )
   }
 

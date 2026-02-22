@@ -30,11 +30,11 @@ export function CheckoutSuccess() {
         setError(err.message || t('checkout.verificationFailed'))
         setLoading(false)
       })
-  }, [sessionId, clearCart])
+  }, [sessionId, clearCart, t])
 
   if (loading) {
     return (
-      <main className="flex min-h-screen items-center justify-center pt-24">
+      <main className="flex min-h-screen items-center justify-center pt-20 sm:pt-24">
         <motion.div
           animate={{ rotate: 360 }}
           transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
@@ -46,17 +46,17 @@ export function CheckoutSuccess() {
 
   if (error) {
     return (
-      <main className="flex min-h-screen items-center justify-center pt-24">
+      <main className="flex min-h-screen items-center justify-center px-4 pt-20 sm:pt-24">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="rounded-2xl border border-red-500/30 bg-dark-800/50 p-12 text-center"
+          className="w-full max-w-md rounded-2xl border border-red-500/30 bg-dark-800/50 p-6 text-center sm:p-12"
         >
           <span className="text-4xl">⚠</span>
           <h2 className="mt-4 text-xl font-bold text-white">{error}</h2>
           <button
             onClick={() => navigate('/checkout')}
-            className="mt-6 rounded-full bg-dark-600 px-6 py-2 text-white hover:bg-dark-500"
+            className="mt-6 min-h-[48px] min-w-[44px] rounded-full bg-dark-600 px-6 py-3 text-white hover:bg-dark-500 active:scale-[0.98]"
           >
             {t('checkout.backToCheckout')}
           </button>
@@ -66,11 +66,11 @@ export function CheckoutSuccess() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center pt-24">
+    <main className="flex min-h-screen items-center justify-center px-4 pt-20 sm:pt-24">
       <motion.div
         initial={{ scale: 0.8, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        className="rounded-2xl border border-brand-500/30 bg-dark-800/50 p-12 text-center"
+        className="w-full max-w-md rounded-2xl border border-brand-500/30 bg-dark-800/50 p-6 text-center sm:p-12"
       >
         <span className="text-6xl">✓</span>
         <h2 className="mt-4 text-2xl font-bold text-white">
@@ -81,7 +81,7 @@ export function CheckoutSuccess() {
         </p>
         <button
           onClick={() => navigate('/catalog')}
-          className="mt-8 rounded-full bg-brand-500 px-8 py-3 font-medium text-white hover:bg-brand-400"
+          className="mt-8 min-h-[48px] min-w-[44px] rounded-full bg-brand-500 px-8 py-3 font-medium text-white hover:bg-brand-400 active:scale-[0.98]"
         >
           {t('checkout.toCatalog')}
         </button>

@@ -8,12 +8,12 @@ export function Cart() {
   const { items, removeFromCart, updateQuantity, totalPrice } = useCart()
 
   return (
-    <main className="min-h-screen pt-24 pb-16">
+    <main className="min-h-screen pt-20 pb-16 sm:pt-24">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-8 text-4xl font-bold text-white"
+          className="mb-6 text-2xl font-bold text-white sm:mb-8 sm:text-4xl"
         >
           {t('cart.title')}
         </motion.h1>
@@ -43,20 +43,21 @@ export function Cart() {
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: 20 }}
-                    className="flex gap-4 rounded-2xl border border-dark-600/50 bg-dark-800/50 p-4"
+                    className="flex flex-col gap-4 rounded-2xl border border-dark-600/50 bg-dark-800/50 p-4 sm:flex-row sm:gap-4"
                   >
+                    <div className="flex gap-4 sm:flex-1">
                     <img
                       src={item.image || '/placeholder.svg'}
                       alt={item.name}
-                      className="h-24 w-24 rounded-xl object-cover"
+                      className="h-20 w-20 shrink-0 rounded-xl object-cover sm:h-24 sm:w-24"
                       onError={(e) => {
                         (e.target as HTMLImageElement).src =
                           'https://placehold.co/96x96/1a1a1d/22c55e?text=No'
                       }}
                     />
-                    <div className="flex flex-1 flex-col justify-between">
+                    <div className="flex flex-1 flex-col justify-between gap-2">
                       <div>
-                        <h3 className="font-medium text-white">{item.name}</h3>
+                        <h3 className="font-medium text-white line-clamp-2">{item.name}</h3>
                         <p className="text-sm text-dark-400">
                           €{item.price.toFixed(2)} × {item.quantity}
                         </p>
@@ -66,33 +67,34 @@ export function Cart() {
                           onClick={() =>
                             updateQuantity(item.id, item.quantity - 1)
                           }
-                          className="flex h-8 w-8 items-center justify-center rounded-full bg-dark-600 text-white hover:bg-dark-500"
+                          className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-dark-600 text-lg text-white hover:bg-dark-500 active:scale-95"
                         >
                           −
                         </button>
-                        <span className="w-8 text-center text-white">
+                        <span className="min-w-[2rem] text-center text-white">
                           {item.quantity}
                         </span>
                         <button
                           onClick={() =>
                             updateQuantity(item.id, item.quantity + 1)
                           }
-                          className="flex h-8 w-8 items-center justify-center rounded-full bg-dark-600 text-white hover:bg-dark-500"
+                          className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-dark-600 text-lg text-white hover:bg-dark-500 active:scale-95"
                         >
                           +
                         </button>
                       </div>
                     </div>
-                    <div className="flex flex-col items-end justify-between">
-                      <span className="font-semibold text-brand-400">
-                        €{(item.price * item.quantity).toFixed(2)}
-                      </span>
+                    </div>
+                    <div className="flex items-center justify-between border-t border-dark-600/50 pt-3 sm:flex-col sm:items-end sm:justify-between sm:border-0 sm:pt-0">
                       <button
                         onClick={() => removeFromCart(item.id)}
-                        className="text-sm text-red-400 hover:text-red-300"
+                        className="min-h-[44px] min-w-[44px] rounded-lg text-sm text-red-400 hover:bg-red-500/10 hover:text-red-300 sm:min-h-0 sm:min-w-0"
                       >
                         {t('cart.remove')}
                       </button>
+                      <span className="font-semibold text-brand-400 sm:block">
+                        €{(item.price * item.quantity).toFixed(2)}
+                      </span>
                     </div>
                   </motion.div>
                 ))}
@@ -111,10 +113,10 @@ export function Cart() {
               </span>
             </motion.div>
 
-            <div className="mt-6 text-right">
+            <div className="mt-6 text-center sm:text-right">
               <Link
                 to="/checkout"
-                className="inline-block rounded-full bg-brand-500 px-8 py-4 font-semibold text-white transition-colors hover:bg-brand-400"
+                className="inline-flex min-h-[48px] min-w-[44px] items-center justify-center rounded-full bg-brand-500 px-8 py-4 font-semibold text-white transition-colors hover:bg-brand-400 active:scale-[0.98]"
               >
                 {t('cart.checkout')}
               </Link>

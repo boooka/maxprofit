@@ -92,6 +92,15 @@ npm run build
 
 Готовые файлы будут в папке `dist/`.
 
+### Линтер (ESLint)
+
+```bash
+npm run lint
+npm run lint:fix   # автоисправление
+```
+
+Проверяется папка `src/` (React + TypeScript). Сервер (`server/`) и конфиги не линтируются.
+
 ### Логирование ошибок
 
 Ошибки пишутся в консоль и в файл `server/logs/error.log`. Уровни: ERROR, WARN, INFO.
