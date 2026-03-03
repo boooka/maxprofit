@@ -18,7 +18,7 @@
     "express": "^4.21.1",
     "framer-motion": "^11.11.17",
     "i18next": "^24.2.0",
-    "multer": "^2.0.2",
+    "multer": "^2.1.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-i18next": "^15.1.1",
